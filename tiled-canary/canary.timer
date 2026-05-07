@@ -1,0 +1,13 @@
+[Unit]
+Description=Run canary app every 10 seconds
+
+[Timer]
+# Time to wait after boot before the first execution
+OnBootSec=10s
+# Time to wait between executions
+OnUnitActiveSec=10s
+# Ensures the timer stays accurate
+AccuracySec=1ms
+
+[Install]
+WantedBy=timers.target
