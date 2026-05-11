@@ -5,7 +5,7 @@ import subprocess
 # URL of the external API to fetch data from
 URL = "https://tiled.nsls2.bnl.gov/healthz"
 
-PAGERDUTY_ROUTING_KEY = "20956a85aef64a0fc0260f1a06378c38"
+PAGERDUTY_ROUTING_KEY = "9d4225ed37e24702d03a332c11f6504e"
 PAGERDUTY_URL = "https://events.pagerduty.com/v2/enqueue"
 
 
