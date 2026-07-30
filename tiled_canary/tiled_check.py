@@ -45,7 +45,7 @@ def call_url():
         # Print the HTTP status code
         status_code = result.stdout.strip()
         print(f"Status code: {status_code}")
-        if status_code != "200":
+        if status_code == "200":
             asyncio.run(trigger_pagerduty_incident(f"URL {URL} returned status code {status_code}", error_code=status_code))
     except subprocess.CalledProcessError as e:
         print(f"Error calling URL: {e}")
