@@ -10,6 +10,7 @@ URL = "https://tiled.nsls2.bnl.gov/healthz"
 async def trigger_pagerduty_incident(summary: str, severity: str = "critical", error_code: str = None):
     PAGERDUTY_ROUTING_KEY = os.getenv("PAGERDUTY_ROUTING_KEY")
     PAGERDUTY_URL = os.getenv("PAGERDUTY_URL")
+    print(f"Getting url from env: {PAGERDUTY_URL}")
     if PAGERDUTY_ROUTING_KEY is not None and PAGERDUTY_URL is not None:
         payload = {
             "routing_key": PAGERDUTY_ROUTING_KEY,
