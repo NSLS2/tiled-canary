@@ -36,18 +36,13 @@ def call_url():
     Function to call the external URL and print the response.
     """
     try:
-        # Call the external API using subprocess
-        result = subprocess.run(["curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", URL],
-        check=True,
-        capture_output=True,
-        text=True)
-        
-        # Print the HTTP status code
-        status_code = result.stdout.strip()
+        result = httpx.get(URL)
+        status_code =  result.status_code
+
         print(f"Status code: {status_code}")
-        if status_code == "200":
+        if status_code == 200:
             asyncio.run(trigger_pagerduty_incident(f"URL {URL} returned status code {status_code}", error_code=status_code))
-    except subprocess.CalledProcessError as e:
+    except httpx.RequestError as e:
         print(f"Error calling URL: {e}")
 
 
