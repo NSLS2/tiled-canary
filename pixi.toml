@@ -8,7 +8,6 @@ version = "0.1.0"
 [tasks]
 
 [dependencies]
-python = ">=3.11"
-ipython = ">=9.13.0,<10"
-fastapi = ">=0.136.1,<0.137"
-apscheduler = ">=3.11.2,<4"
+python = ">=3.14"
+ipython = "*"
+httpx = "*"
