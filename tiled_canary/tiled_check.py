@@ -41,9 +41,12 @@ def call_url():
 
         print(f"Status code: {status_code}")
         if status_code == 200:
+            print("Calling PagerDuty.")
             asyncio.run(trigger_pagerduty_incident(f"URL {URL} returned status code {status_code}", error_code=status_code))
     except httpx.RequestError as e:
         print(f"Error calling URL: {e}")
+    except ValueError as e:
+        print(f"PagerDuty not configured: {e}")
 
 
 if __name__ == "__main__":
