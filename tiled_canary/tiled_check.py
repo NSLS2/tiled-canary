@@ -36,6 +36,7 @@ def call_url():
     Function to call the external URL and print the response.
     """
     try:
+        print(f"Contacting Tiled: {URL}")
         result = httpx.get(URL)
         status_code =  result.status_code
 
