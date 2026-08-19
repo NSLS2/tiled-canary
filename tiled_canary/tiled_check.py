@@ -3,9 +3,6 @@ import asyncio
 import httpx
 import subprocess
 
-# URL of the external API to fetch data from
-URL = "https://tiled.nsls2.bnl.gov/healthz"
-
 
 async def trigger_pagerduty_incident(summary: str, severity: str = "critical", error_code: str = None):
     PAGERDUTY_ROUTING_KEY = os.getenv("PAGERDUTY_ROUTING_KEY")
@@ -35,6 +32,8 @@ def call_url():
     """
     Function to call the external URL and print the response.
     """
+    # URL of the external API to fetch data from
+    URL = os.getenv("TILED_HEALTHZ_URL")
     try:
         result = httpx.get(URL)
         status_code =  result.status_code
