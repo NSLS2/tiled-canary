@@ -1,7 +1,6 @@
 import os
 import asyncio
 import httpx
-import subprocess
 
 
 async def trigger_pagerduty_incident(summary: str, severity: str = "critical", error_code: str = None):
