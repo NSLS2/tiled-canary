@@ -33,15 +33,18 @@ def call_url():
     """
     # URL of the external API to fetch data from
     URL = os.getenv("TILED_HEALTHZ_URL")
+    if not URL:
+        print("TILED_HEALTHZ_URL is not set. Skipping health check.")
+        return
     try:
         print(f"Contacting Tiled: {URL}")
-        result = httpx.get(URL)
+        result = httpx.get(URL, timeout=10)
         status_code =  result.status_code
 
         print(f"Status code: {status_code}")
         if status_code != 200:
             print("Calling PagerDuty.")
-            asyncio.run(trigger_pagerduty_incident(f"URL {URL} returned status code {status_code}", error_code=status_code))
+            asyncio.run(trigger_pagerduty_incident(f"URL {URL} returned status code {status_code}", error_code=str(status_code)))
         else:
             print("Tiled is healthy and responding correctly.")
     except httpx.RequestError as e:
