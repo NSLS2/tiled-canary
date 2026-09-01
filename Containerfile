@@ -6,7 +6,7 @@ WORKDIR /work
 COPY pixi.toml pixi.lock ./
 
 # Install dependencies (uses the lockfile for reproducibility)
-RUN pixi install
+RUN pixi install --locked
 
 # Copy application source
 COPY tiled_canary/ ./tiled_canary/
