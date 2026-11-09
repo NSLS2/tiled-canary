@@ -1,4 +1,4 @@
-FROM ghcr.io/prefix-dev/pixi:0.76.1
+FROM ghcr.io/prefix-dev/pixi:0.83.0
 
 WORKDIR /work
 
@@ -12,7 +12,7 @@ RUN pixi install --locked
 COPY tiled_canary/ ./tiled_canary/
 
 # Run as non-root in the runtime image
-RUN useradd --create-home --uid 10001 app && chown -R app:app /work
+RUN useradd --create-home --uid 1001 app && chown -R app:app /work
 USER app
 
 # Basic runtime health probe: verify the runtime environment can execute Python via pixi

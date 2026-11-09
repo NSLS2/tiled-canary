@@ -1,4 +1,5 @@
 [workspace]
+requires-pixi = ">=0.82.1"
 authors = ["Juan Marulanda <jmaruland@bnl.gov>"]
 channels = ["conda-forge"]
 name = "tiled-canary"
