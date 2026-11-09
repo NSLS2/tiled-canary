@@ -12,7 +12,7 @@ RUN pixi install --locked
 COPY tiled_canary/ ./tiled_canary/
 
 # Run as non-root in the runtime image
-RUN useradd --create-home --uid 1000 app && chown -R app:app /work
+RUN useradd --create-home --uid 1001 app && chown -R app:app /work
 USER app
 
 # Basic runtime health probe: verify the runtime environment can execute Python via pixi
