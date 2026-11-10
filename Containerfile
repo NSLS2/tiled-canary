@@ -17,6 +17,6 @@ USER app
 
 # Runtime health probe: exercise the actual canary check path so config/dependencies are validated
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-	CMD pixi run python tiled_canary/tiled_check.py || exit 1
+	CMD pixi run python tiled_canary/tiled_check.py
 
 CMD ["pixi", "run", "python", "tiled_canary/tiled_check.py"]

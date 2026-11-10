@@ -1,6 +1,7 @@
 import os
 import asyncio
 import httpx
+import sys
 
 
 async def trigger_pagerduty_incident(summary: str, severity: str = "critical", error_code: str = None):
@@ -55,4 +56,11 @@ async def call_url():
 
 
 if __name__ == "__main__":
-    asyncio.run(call_url())
+    try:
+        success = asyncio.run(call_url())
+        sys.exit(0 if success else 1)
+    except SystemExit as e:
+        sys.exit(e.code)
+    except Exception as e:
+        print(f"Unexpected error: {e}")
+        sys.exit(1)
