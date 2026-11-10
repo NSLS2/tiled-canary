@@ -16,7 +16,7 @@ RUN useradd --create-home --uid 1001 app && chown -R app:app /work
 USER app
 
 # Runtime health probe: exercise the actual canary check path so config/dependencies are validated
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+HEALTHCHECK --interval=30s --timeout=15s --start-period=10s --retries=3 \
 	CMD pixi run python tiled_canary/tiled_check.py
 
 CMD ["pixi", "run", "python", "tiled_canary/tiled_check.py"]
