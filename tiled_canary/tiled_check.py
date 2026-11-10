@@ -31,6 +31,7 @@ async def trigger_pagerduty_incident(summary: str, severity: str = "critical", e
 async def call_url():
     """
     Function to call the external URL and print the response.
+    Returns True if the endpoint is healthy (status 200), False otherwise.
     """
     # URL of the external API to fetch data from
     healthz_url = os.getenv("TILED_HEALTHZ_URL")
@@ -47,12 +48,16 @@ async def call_url():
         if status_code != 200:
             print("Calling PagerDuty.")
             await trigger_pagerduty_incident(f"URL {healthz_url} returned status code {status_code}", error_code=str(status_code))
+            return False
         else:
             print("Tiled is healthy and responding correctly.")
+            return True
     except httpx.RequestError as e:
         print(f"Error calling URL: {e}")
+        return False
     except ValueError as e:
         print(f"PagerDuty not configured: {e}")
+        return False
 
 
 if __name__ == "__main__":
