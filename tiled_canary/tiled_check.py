@@ -38,7 +38,8 @@ async def call_url():
 
     try:
         print(f"Contacting Tiled health endpoint")
-        result = await httpx.get(healthz_url, timeout=10)
+        async with httpx.AsyncClient() as client:
+            result = await client.get(healthz_url, timeout=10)
         status_code =  result.status_code
 
         print(f"Status code: {status_code}")
@@ -50,7 +51,7 @@ async def call_url():
     except httpx.RequestError as e:
         print(f"Error calling URL: {e}")
     except ValueError as e:
-        print(f"PagerDuty not configured: {e}")``
+        print(f"PagerDuty not configured: {e}")
 
 
 if __name__ == "__main__":
