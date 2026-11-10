@@ -47,13 +47,22 @@ async def call_url():
         print(f"Status code: {status_code}")
         if status_code != 200:
             print("Calling PagerDuty.")
-            await trigger_pagerduty_incident(f"URL {healthz_url} returned status code {status_code}", error_code=str(status_code))
+            try:
+                await trigger_pagerduty_incident(f"URL {healthz_url} returned status code {status_code}",
+                error_code=str(status_code))
+            except (ValueError, httpx.RequestError) as pagerduty_error:
+                print(f"PagerDuty not configured or unavailable: {pagerduty_error}")
             return False
         else:
             print("Tiled is healthy and responding correctly.")
             return True
     except httpx.RequestError as e:
         print(f"Error calling URL: {e}")
+        try:
+            await trigger_pagerduty_incident(f"Unable to reach Tiled health endpoint: {e}",
+            error_code="request_error")
+        except (ValueError, httpx.RequestError) as pagerduty_error:
+            print(f"PagerDuty not configured or unavailable: {pagerduty_error}")
         return False
     except ValueError as e:
         print(f"PagerDuty not configured: {e}")
