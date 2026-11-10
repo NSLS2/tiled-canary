@@ -27,31 +27,31 @@ async def trigger_pagerduty_incident(summary: str, severity: str = "critical", e
         raise ValueError("PagerDuty routing key or URL not set. Skipping incident trigger.")
 
 
-def call_url():
+async def call_url():
     """
     Function to call the external URL and print the response.
     """
     # URL of the external API to fetch data from
-    URL = os.getenv("TILED_HEALTHZ_URL")
-    if not URL:
-        print("TILED_HEALTHZ_URL is not set. Skipping health check.")
-        return
+    healthz_url = os.getenv("TILED_HEALTHZ_URL")
+    if not healthz_url:
+        raise SystemExit("TILED_HEALTHZ_URL is not set. Skipping health check.")
+
     try:
-        print(f"Contacting Tiled: {URL}")
-        result = httpx.get(URL, timeout=10)
+        print(f"Contacting Tiled health endpoint")
+        result = await httpx.get(healthz_url, timeout=10)
         status_code =  result.status_code
 
         print(f"Status code: {status_code}")
         if status_code != 200:
             print("Calling PagerDuty.")
-            asyncio.run(trigger_pagerduty_incident(f"URL {URL} returned status code {status_code}", error_code=str(status_code)))
+            await trigger_pagerduty_incident(f"URL {healthz_url} returned status code {status_code}", error_code=str(status_code))
         else:
             print("Tiled is healthy and responding correctly.")
     except httpx.RequestError as e:
         print(f"Error calling URL: {e}")
     except ValueError as e:
-        print(f"PagerDuty not configured: {e}")
+        print(f"PagerDuty not configured: {e}")``
 
 
 if __name__ == "__main__":
-    call_url()
+    asyncio.run(call_url())
