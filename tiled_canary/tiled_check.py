@@ -41,7 +41,7 @@ async def call_url():
     try:
         print(f"Contacting Tiled health endpoint")
         async with httpx.AsyncClient() as client:
-            result = await client.get(healthz_url, timeout=10)
+            result = await client.get(healthz_url, timeout=4)
         status_code =  result.status_code
 
         print(f"Status code: {status_code}")
